@@ -1,0 +1,72 @@
+table Date
+	lineageTag: 60e7e88c-2b4d-4582-841b-ebc85fef87a9
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 79ea9469-c415-4b95-b4a6-5900d7245359
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: cb7bd0b9-c5d5-4bfb-b32e-024f22f3552f
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: string
+		lineageTag: f559b02c-5db6-4624-a08b-937c6e2a0b68
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: string
+		lineageTag: c59e84b2-882f-41ce-a366-3aba02a04368
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 6aa59e95-6dad-4ef7-ad1b-c27db7989506
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: d979f8a9-37c5-4766-9522-bb4ba16ef553
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a4df4221-1e87-4dc1-996b-826d8ce07046
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Zach\Documents\Codex\2026-07-08\revenue-sumx-sales-sales-quantity-sales\work\portfolio_build\retail-sales-dashboard\data\processed\date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"date", Date.Type}, {"year", Int64.Type}, {"quarter", Text.Type}, {"month", Text.Type}, {"month_number", Int64.Type}, {"year_month", Text.Type}, {"week_start", Date.Type}})
+				in
+				    ChangedTypes

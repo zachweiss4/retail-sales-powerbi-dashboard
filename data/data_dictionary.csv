@@ -1,0 +1,23 @@
+field,type,description
+row_id,int,Row Id
+order_id,string,Order Id
+order_date,date,Order Date
+ship_date,date,Ship Date
+ship_days,int,Ship Days
+ship_mode,string,Ship Mode
+customer_id,string,Customer Id
+customer_name,string,Customer Name
+segment,string,Segment
+country,string,Country
+city,string,City
+state,string,State
+region,string,Region
+product_id,string,Product Id
+category,string,Category
+sub_category,string,Sub Category
+product_name,string,Product Name
+sales,decimal,Sales
+quantity,int,Quantity
+discount,decimal,Discount
+profit,decimal,Profit
+unit_price,decimal,Unit Price

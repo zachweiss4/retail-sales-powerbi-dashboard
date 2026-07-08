@@ -1,0 +1,250 @@
+table Sales
+	lineageTag: a6df32f4-0a8d-40f0-9e02-14edcc0aeb0e
+
+	measure 'Total Sales' = SUM(Sales[sales])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Executive KPIs
+		lineageTag: 77ff4929-5027-4ddb-96ea-ed92d26ff003
+
+	measure 'Total Profit' = SUM(Sales[profit])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Executive KPIs
+		lineageTag: 08dd591a-aba5-4176-b3e3-d1e227915f13
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Sales])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive KPIs
+		lineageTag: 9c0b7958-cfa8-4584-aab1-85d54daec458
+
+	measure Orders = DISTINCTCOUNT(Sales[order_id])
+		formatString: #,0
+		displayFolder: Executive KPIs
+		lineageTag: a4965fc5-e65f-4bd4-b625-38e09e46e11a
+
+	measure 'Units Sold' = SUM(Sales[quantity])
+		formatString: #,0
+		displayFolder: Executive KPIs
+		lineageTag: 0d6a6cc7-8ba2-4a3c-b532-d955ed650a68
+
+	measure 'Average Order Value' = DIVIDE([Total Sales], [Orders])
+		formatString: \$#,0.00
+		displayFolder: Executive KPIs
+		lineageTag: 7abd4ca8-4316-4c16-a64e-d84d9ce95b32
+
+	measure 'Sales PY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[date]))
+		formatString: \$#,0
+		displayFolder: Time Intelligence
+		lineageTag: 47491daf-467b-4fbf-b79d-8b2a87855cb1
+
+	measure 'Sales YoY' = DIVIDE([Total Sales]-[Sales PY],[Sales PY])
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 980e6393-3ae0-4063-b7be-f4fac408967c
+
+	measure 'Average Discount' = AVERAGE(Sales[discount])
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 931cb9cf-3804-4ac0-8f8c-978c8efbc683
+
+	measure 'Average Ship Days' = AVERAGE(Sales[ship_days])
+		formatString: 0.0
+		displayFolder: Operations
+		lineageTag: 3728cc5d-1495-408c-ad27-57b7dc80d7dc
+
+	column row_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: efeb8e7a-09f7-4e20-ae1e-c745223192d2
+		summarizeBy: sum
+		sourceColumn: row_id
+
+		annotation SummarizationSetBy = User
+
+	column order_id
+		dataType: string
+		lineageTag: 731f0f4e-bf07-452b-ab42-bd9c9aca0c23
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2a717172-30d1-4ba2-8e1e-c0b3818e16bb
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+	column ship_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 32d7b9eb-07ca-4ba5-84a3-ffc3f2a03380
+		summarizeBy: none
+		sourceColumn: ship_date
+
+		annotation SummarizationSetBy = User
+
+	column ship_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 764677ac-f86a-4551-9eac-dad9527cf3c9
+		summarizeBy: sum
+		sourceColumn: ship_days
+
+		annotation SummarizationSetBy = User
+
+	column ship_mode
+		dataType: string
+		lineageTag: 121ce460-1ddc-44ef-80b4-192e3d99cd79
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 7c57f8de-c257-47fc-9d03-238b4455b441
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_name
+		dataType: string
+		lineageTag: 6b1ec634-d521-4dc0-936c-0dccf3b6fa35
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = User
+
+	column segment
+		dataType: string
+		lineageTag: 5c1a6c03-2b97-433a-9268-a037ffb7120a
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: f0220d10-59eb-4f14-9ce7-afb550b02658
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: 2c58a2b3-f1fc-496c-8c48-c00be4b06134
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column state
+		dataType: string
+		lineageTag: b5c84db8-cee0-42b9-b4b4-03048703e933
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: e782a6e5-e981-462c-9ccc-db8d5fba60b5
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 8ecbfd91-284b-4092-bb09-693eb45f7191
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 7a49316b-c6d5-495e-9e7e-aa6def83e298
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column sub_category
+		dataType: string
+		lineageTag: 9f522051-576d-48b0-810c-1506fae05b26
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = User
+
+	column product_name
+		dataType: string
+		lineageTag: 7fc6be2b-1aa7-410a-b679-75f2dcce28f0
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = User
+
+	column sales
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: bc05429a-1096-4d3e-a0cf-3ca7121b7016
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 97f2f151-a996-4283-8ee0-d73d51d0fe94
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column discount
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3626b759-c563-4bf2-9281-db725dc98bb0
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = User
+
+	column profit
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: d74c041a-e99a-4ac8-ad91-c46133d192df
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = User
+
+	column unit_price
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: f0904965-eedd-489c-8dd8-ad344c8e0b46
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = User
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Zach\Documents\Codex\2026-07-08\revenue-sumx-sales-sales-quantity-sales\work\portfolio_build\retail-sales-dashboard\data\processed\sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"row_id", Int64.Type}, {"order_id", Text.Type}, {"order_date", Date.Type}, {"ship_date", Date.Type}, {"ship_days", Int64.Type}, {"ship_mode", Text.Type}, {"customer_id", Text.Type}, {"customer_name", Text.Type}, {"segment", Text.Type}, {"country", Text.Type}, {"city", Text.Type}, {"state", Text.Type}, {"region", Text.Type}, {"product_id", Text.Type}, {"category", Text.Type}, {"sub_category", Text.Type}, {"product_name", Text.Type}, {"sales", Double.Type}, {"quantity", Int64.Type}, {"discount", Double.Type}, {"profit", Double.Type}, {"unit_price", Double.Type}})
+				in
+				    ChangedTypes

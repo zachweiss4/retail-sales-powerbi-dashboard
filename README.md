@@ -187,13 +187,7 @@ src/
 
    `powerbi/RetailSalesDashboard.pbip`
 
-4. If the project was moved to a different folder, run:
-
-   ```powershell
-   python src/configure_powerbi_paths.py
-   ```
-
-5. In Power BI Desktop, select **Home > Refresh**.
+4. In Power BI Desktop, select **Home > Refresh**.
 
 ## Why PBIP is used
 

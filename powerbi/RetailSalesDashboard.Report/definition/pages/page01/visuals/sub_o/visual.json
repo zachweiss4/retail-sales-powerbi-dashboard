@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "sub_o",
   "position": {
-    "x": 58,
-    "y": 84,
+    "x": 68,
+    "y": 88,
     "z": 110,
-    "height": 45,
-    "width": 1120,
+    "height": 44,
+    "width": 980,
     "tabOrder": 110
   },
   "visual": {
@@ -43,14 +43,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Public Superstore data • Executive revenue, profit, and operating performance'"
+                  "Value": "'Warm executive storefront • sales, margin, customer value, and fulfillment rhythm'"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
@@ -66,7 +66,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62708A'"
+                      "Value": "'#8A5A2B'"
                     }
                   }
                 }
@@ -75,7 +75,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -91,6 +91,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
             }
           }
         }
@@ -102,6 +120,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

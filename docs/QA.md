@@ -9,3 +9,11 @@ Validated in Microsoft Power BI Desktop 2.155.756.0 on 2026-07-08.
 - SQLite `PRAGMA integrity_check` returned `ok`.
 - JSON and CSV structure checks passed.
 
+## Visual refresh
+
+Restyled and revalidated in Power BI Desktop on 2026-08-03.
+
+- New title: `Retail Revenue Atelier`.
+- Warm cream canvas with amber/brown executive-storefront palette.
+- Left-side KPI rail for revenue, profit, margin, and orders.
+- Larger analytical panels for monthly revenue, sub-category profit, segment mix, and regional performance.

@@ -1,46 +1,216 @@
-# Retail Sales Dashboard
+# Retail Sales Power BI Dashboard
 
-![Power BI](https://img.shields.io/badge/Power%20BI-PBIP-F2C811?logo=powerbi&logoColor=black) ![SQL](https://img.shields.io/badge/SQL-SQLite-336791) ![Python](https://img.shields.io/badge/Python-3.11-3776AB)
+![Power BI](https://img.shields.io/badge/Power%20BI-PBIP-F2C811?logo=powerbi&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-SQLite-336791)
+![Python](https://img.shields.io/badge/Python-Data%20Prep-3776AB)
 
 ![Retail Sales Power BI dashboard](screenshots/dashboard.png)
 
-A portfolio-ready retail analytics project built with SQL and a native, source-controlled Power BI project. It analyzes 9,994 public Superstore order lines across revenue, margin, category, customer, geography, discounts, and fulfillment.
+## Project context
 
-## Headline findings
+This dashboard is a business analytics project built around a common retail problem: leadership wants to know where sales are growing, where profit is leaking, and which product or customer segments deserve attention.
 
-- Revenue: **$2,297,201**; profit: **$286,397** across **5,009 orders**.
-- **West** is the largest region by revenue at **$725,458**.
-- **Tables** is the weakest sub-category by profit (**$-17,726**), a clear pricing/assortment review candidate.
-- Discount-band SQL isolates where margin turns negative and supports targeted promotion guardrails.
+I treated this like a small executive reporting build for a retail company. The goal was not just to show revenue, but to connect revenue to profitability, discounting, region, product category, and fulfillment. A sales dashboard is easy to make noisy, so I designed this one around a simple question:
 
-## Open the dashboard
+> If I were managing this retail business, where would I look first to improve performance?
 
-1. Install Power BI Desktop (June 2026 or newer).
-2. Run `python src/configure_powerbi_paths.py` if the repository was moved.
-3. Open `powerbi/RetailSalesDashboard.pbip`.
-4. Select **Home > Refresh**.
+The answer is a dashboard that starts with executive KPIs and then gives enough detail to investigate the "why" behind them.
 
-The report contains two pages: **Executive Overview** and **Analysis Detail**.
+## What this project demonstrates
 
-## Repository map
+- SQL analysis on a public retail order dataset
+- Data cleaning and modeling for Power BI
+- DAX measures for revenue, profit, margin, orders, units, discounts, and shipping performance
+- A source-controlled Power BI Project (`.pbip`) instead of a single binary-only `.pbix`
+- Dashboard design with slicers, KPI cards, trend visuals, and drilldown-style analysis pages
 
-```text
-data/processed/        Power BI-ready CSV extracts
-data/retail_sales.db   SQLite analytical database
-powerbi/               Native PBIP + PBIR + TMDL source
-sql/                   Schema and business analysis queries
-src/                   Reproducible data/path scripts
-docs/                  Data source and Power BI notes
-```
+## Business questions answered
 
-## Business questions
+This dashboard is built to answer questions a retail manager or analyst would actually care about:
 
-1. Which categories, products, and regions create or destroy profit?
-2. How are revenue and profit trending year over year?
-3. At what discount levels does margin deteriorate?
-4. Which shipping modes and markets have the longest lead times?
-5. Where should merchandising and promotion strategy change?
+1. How much revenue and profit did the business generate?
+2. Which regions and customer segments are driving sales?
+3. Which categories and sub-categories create the most profit?
+4. Where are discounts damaging margin?
+5. Are fulfillment times different by shipping mode or region?
+6. Which products look strong on sales but weak on profitability?
+
+## Headline results
+
+The dataset contains 9,994 retail order lines and 5,009 distinct orders.
+
+Key metrics from the finished model:
+
+| Metric | Result |
+|---|---:|
+| Total sales | $2,297,201 |
+| Total profit | $286,397 |
+| Profit margin | 12.5% |
+| Orders | 5,009 |
+
+Notable findings:
+
+- The West region is the largest region by revenue.
+- Tables are a major profit problem even though they generate meaningful sales.
+- Discounting is one of the clearest margin-leakage areas.
+- The most useful view is not revenue alone; it is revenue next to profit and margin.
+
+## Dashboard walkthrough
+
+The report has two pages.
+
+### Page 1: Executive Overview
+
+This page is designed for a fast read. It answers: "How is the business doing overall?"
+
+It includes:
+
+- KPI cards for revenue, profit, margin, and orders
+- Monthly revenue trend
+- Profit by sub-category
+- Sales mix by customer segment
+- Regional revenue and profit comparison
+- Year and region slicers
+
+This page is the one I would show first in an interview or portfolio review because it tells the business story quickly.
+
+### Page 2: Analysis Detail
+
+This page is built for deeper investigation.
+
+It includes:
+
+- Units sold
+- Average order value
+- Average discount
+- Average shipping days
+- Category and shipping mode slicers
+- Additional cuts by product category, shipping behavior, and customer/order performance
+
+The point of the second page is to move from "what happened?" to "where should we investigate?"
 
 ## Data source
 
-Public Sample Superstore dataset mirror: `https://huggingface.co/s-a-n-08/superstoredataset1/resolve/main/Sample%20-%20Superstore.csv`. This project is for portfolio/educational use.
+The project uses a public Sample Superstore dataset mirror:
+
+`https://huggingface.co/s-a-n-08/superstoredataset1/resolve/main/Sample%20-%20Superstore.csv`
+
+The data is commonly used for BI practice projects because it includes realistic order-level retail fields such as:
+
+- Order date
+- Ship date
+- Region
+- Segment
+- Category and sub-category
+- Sales
+- Quantity
+- Discount
+- Profit
+
+This project is for educational and portfolio use.
+
+## How the data was prepared
+
+The raw CSV was loaded and standardized with Python, then stored in SQLite for repeatable analysis.
+
+The pipeline is:
+
+```text
+Public Superstore CSV
+        -> Python cleaning and type conversion
+        -> SQLite database
+        -> Power BI-ready CSV extracts
+        -> Power BI semantic model and dashboard
+```
+
+Important modeling choices:
+
+- Dates were normalized into a separate Date table.
+- Sales and profit calculations are stored as DAX measures.
+- The Power BI report is saved as a PBIP project so the model and report layout can be tracked in GitHub.
+
+## SQL included
+
+The `sql/` folder includes queries for:
+
+- Executive KPIs
+- Monthly revenue and profit trend
+- Year-over-year sales growth
+- Category and sub-category profitability
+- Discount-band margin analysis
+- Regional scorecard
+- Products destroying the most value
+
+Example business logic from the project:
+
+```sql
+SELECT
+  ROUND(SUM(sales), 2) AS revenue,
+  ROUND(SUM(profit), 2) AS profit,
+  ROUND(100.0 * SUM(profit) / NULLIF(SUM(sales), 0), 2) AS margin_pct,
+  COUNT(DISTINCT order_id) AS orders
+FROM sales;
+```
+
+## Repository structure
+
+```text
+data/
+  processed/              Power BI-ready CSV extracts
+  retail_sales.db         SQLite analytical database
+  data_dictionary.csv     Field definitions
+
+docs/
+  DATA_SOURCES.md         Dataset notes
+  POWER_BI_BUILD.md       Power BI build notes
+  QA.md                   Validation notes
+
+powerbi/
+  RetailSalesDashboard.pbip
+  RetailSalesDashboard.Report/
+  RetailSalesDashboard.SemanticModel/
+
+sql/
+  00_schema.sql
+  01_business_analysis.sql
+
+src/
+  load_retail_data.py
+  configure_powerbi_paths.py
+```
+
+## How to open the dashboard
+
+1. Download or clone this repository.
+2. Open Power BI Desktop.
+3. Open:
+
+   `powerbi/RetailSalesDashboard.pbip`
+
+4. If the project was moved to a different folder, run:
+
+   ```powershell
+   python src/configure_powerbi_paths.py
+   ```
+
+5. In Power BI Desktop, select **Home > Refresh**.
+
+## Why PBIP is used
+
+This project uses Power BI Project format (`.pbip`) because it is better for GitHub than a single `.pbix` file.
+
+With PBIP, the report layout and semantic model are stored as readable project files. That means the project can be version-controlled, reviewed, and updated more cleanly. A `.pbix` file is easier to share manually, but it behaves like one large binary file in Git.
+
+## What I would improve next
+
+If I continued developing this dashboard, I would add:
+
+- A product-level profitability page
+- A discount recommendation view
+- A map or territory performance page
+- Customer cohort or repeat-purchase analysis
+- A tooltip page for product/category detail
+
+## Main takeaway
+
+This dashboard shows the core business analytics workflow: take raw sales data, structure it with SQL/Python, build measures in Power BI, and turn the output into a decision-focused dashboard. The main story is that revenue alone is not enough; profitability, discount behavior, and product mix tell the real story.

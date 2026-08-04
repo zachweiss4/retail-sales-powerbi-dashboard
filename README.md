@@ -6,6 +6,16 @@
 
 ![Retail Sales Power BI dashboard](screenshots/dashboard.png)
 
+## 30-second reviewer summary
+
+| Portfolio checkpoint | How this project answers it |
+|---|---|
+| Business problem | Find where a retail business is growing revenue but losing profit through discounting, product mix, and fulfillment patterns. |
+| Final data product | Two-page Power BI dashboard with executive KPIs, slicers, trends, category analysis, and profitability drilldowns. |
+| Main tools | SQL, SQLite, Python, Power BI, DAX, PBIP/PBIR/TMDL source control. |
+| What to look at first | The KPI strip, profit by sub-category, and discount-band margin analysis. |
+| Main recommendation | Protect margin by reviewing aggressive discounting and fixing loss-making sub-categories such as Tables, Bookcases, and Supplies. |
+
 ## Project context
 
 This dashboard is a business analytics project built around a common retail problem: leadership wants to know where sales are growing, where profit is leaking, and which product or customer segments deserve attention.
@@ -54,6 +64,41 @@ Notable findings:
 - Tables are a major profit problem even though they generate meaningful sales.
 - Discounting is one of the clearest margin-leakage areas.
 - The most useful view is not revenue alone; it is revenue next to profit and margin.
+
+## Actionable recommendations
+
+This is the part I would emphasize in an interview because it turns the dashboard from a technical project into a business project.
+
+1. Review the discount strategy before increasing promotional volume.
+   - Orders with no discount produced about $320,987 in profit at a 29.5% margin.
+   - Discounts above 30% produced about $125,007 in losses at a -48.2% margin.
+   - The recommendation is to set stricter approval rules for deep discounts and track margin by discount band.
+
+2. Investigate loss-making sub-categories.
+   - Tables generated about $206,966 in sales but lost about $17,726.
+   - Bookcases and Supplies were also negative-profit sub-categories.
+   - The recommendation is to review pricing, supplier costs, and whether these products are being used as loss leaders.
+
+3. Use region performance to prioritize where to scale.
+   - West is the largest region by revenue and profit.
+   - East is also strong, while Central has weaker profitability relative to its sales volume.
+   - The recommendation is to compare sales strategy and product mix across regions instead of treating all regions the same.
+
+4. Make margin a first-class KPI.
+   - A dashboard that only reports sales would hide the biggest issue.
+   - The recommendation is to track profit margin next to revenue in every executive review.
+
+## How this fits the portfolio guidance from the video
+
+The video warns against projects that look like generic tutorials or only show tools. I adjusted this project so the README makes the business case clear.
+
+- It starts with a real business problem: revenue growth versus profitability.
+- It includes a final working data product: a Power BI dashboard.
+- It includes SQL, data modeling, and DAX, but those are presented as the method, not the final outcome.
+- It includes recommendations a retail stakeholder could act on.
+- It uses a clear structure so someone skimming the repo can quickly understand the goal, tools, data, results, and next steps.
+
+The one caveat is that Sample Superstore is a common practice dataset. To avoid making this feel like a copied tutorial, the project is framed around margin leakage, discount policy, and product profitability rather than just "make a sales dashboard."
 
 ## Dashboard walkthrough
 
